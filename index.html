@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <title>SQL Exam Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --bg-main: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-code: #1e293b;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-tertiary: #94a3b8;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --info: #3b82f6;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --radius-lg: 16px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-main: #0f172a;
+                --bg-secondary: #1e293b;
+                --bg-code: #0f172a;
+                --text-primary: #f1f5f9;
+                --text-secondary: #94a3b8;
+                --text-tertiary: #64748b;
+                --border: #334155;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 2rem;
+            }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (min-width: 768px) {
+            .header {
+                padding: 2rem;
+                margin-bottom: 2rem;
+            }
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.875rem;
+        }
+
+        @media (min-width: 768px) {
+            .header p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Progress */
+        .progress-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+            transition: width 0.3s ease;
+            border-radius: 999px;
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-align: right;
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .select-wrapper {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 0.875rem 2.5rem 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.9375rem;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            cursor: pointer;
+            appearance: none;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+            pointer-events: none;
+            font-size: 0.75rem;
+        }
+
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        button {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        button:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .query-header {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 1.25rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .query-header {
+                background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .query-header {
+                padding: 1.5rem;
+            }
+        }
+
+        .query-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .concept-badge {
+            display: inline-block;
+            padding: 0.375rem 0.875rem;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .query-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        @media (min-width: 768px) {
+            .query-title {
+                font-size: 1.25rem;
+            }
+        }
+
+        .query-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Content Body */
+        .content-body {
+            padding: 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .content-body {
+                padding: 1.5rem;
+            }
+        }
+
+        /* SQL Code Block */
+        .sql-block {
+            background: var(--bg-code);
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.8125rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .sql-block {
+                padding: 1.25rem;
+                font-size: 0.875rem;
+            }
+        }
+
+        .sql-block::before {
+            content: 'SQL';
+            position: absolute;
+            top: 0.5rem;
+            right: 0.75rem;
+            font-size: 0.625rem;
+            color: #64748b;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 1.25rem;
+            background: var(--primary);
+            border-radius: 999px;
+        }
+
+        .section-content {
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            line-height: 1.7;
+        }
+
+        /* Steps List */
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            border-left: 3px solid var(--primary);
+            transition: transform 0.2s ease;
+        }
+
+        .step-item:hover {
+            transform: translateX(4px);
+        }
+
+        .step-bullet {
+            width: 1.5rem;
+            height: 1.5rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Example Block */
+        .example-block {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            padding: 1rem;
+            border-radius: var(--radius);
+            border: 2px solid #93c5fd;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .example-block {
+                background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+                border-color: #3b82f6;
+            }
+        }
+
+        .example-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .example-label {
+                color: #93c5fd;
+            }
+        }
+
+        .example-content {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.875rem;
+            color: #1e40af;
+            font-weight: 500;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .example-content {
+                color: #dbeafe;
+            }
+        }
+
+        /* Quick Tips */
+        .tips-card {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            margin-top: 2rem;
+            border: 2px solid #6ee7b7;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .tips-card {
+                background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+                border-color: #10b981;
+            }
+        }
+
+        .tips-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #065f46;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .tips-title {
+                color: #6ee7b7;
+            }
+        }
+
+        .tips-title::before {
+            content: '💡';
+            font-size: 1.5rem;
+        }
+
+        .tips-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .tip-item {
+            font-size: 0.875rem;
+            color: #065f46;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .tip-item {
+                color: #d1fae5;
+            }
+        }
+
+        .tip-item::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: 700;
+        }
+
+        /* Responsive typography */
+        @media (max-width: 480px) {
+            .query-title {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 0.9375rem;
+            }
+            
+            .sql-block {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Touch improvements for mobile */
+        @media (hover: none) {
+            button:hover:not(:disabled) {
+                transform: none;
+            }
+            
+            .step-item:hover {
+                transform: none;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            opacity: 0;
+            animation: fadeIn 0.3s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 SQL Exam Study Guide</h1>
+            <p>Master all 19 queries for your exam tomorrow</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Query 1 of 19</div>
+        </div>
+
+        <div class="nav-container">
+            <div class="select-wrapper">
+                <select id="querySelect">
+                    <option value="0">Query 1: Average of all votes</option>
+                    <option value="1">Query 2: Max and min votes</option>
+                    <option value="2">Query 3: Count total votes</option>
+                    <option value="3">Query 4: Average per subject</option>
+                    <option value="4">Query 5: Average per student</option>
+                    <option value="5">Query 6: Students per class</option>
+                    <option value="6">Query 7: Votes per subject</option>
+                    <option value="7">Query 8: Votes per student</option>
+                    <option value="8">Query 9: Class average</option>
+                    <option value="9">Query 10: Highest vote per subject</option>
+                    <option value="10">Query 11: Student name, surname, vote</option>
+                    <option value="11">Query 12: Student, subject names with vote</option>
+                    <option value="12">Query 13: Average per student (with names)</option>
+                    <option value="13">Query 14: Average per subject (with name)</option>
+                    <option value="14">Query 15: All student info</option>
+                    <option value="15">Query 16: Class average (grouped)</option>
+                    <option value="16">Query 17: Students with insufficient vote</option>
+                    <option value="17">Query 18: Verifications count per student</option>
+                    <option value="18">Query 19: Max vote per student</option>
+                </select>
+            </div>
+            
+            <div class="nav-buttons">
+                <button id="prevBtn">
+                    <span>←</span>
+                    <span>Previous</span>
+                </button>
+                <button id="nextBtn">
+                    <span>Next</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="content" class="loading"></div>
+
+        <div class="tips-card">
+            <div class="tips-title">Quick Exam Tips</div>
+            <div class="tips-list">
+                <div class="tip-item">Use table aliases (s, v, m) to keep queries short and readable</div>
+                <div class="tip-item">JOIN when you need data from multiple tables</div>
+                <div class="tip-item">GROUP BY whenever using AVG/MAX/MIN/COUNT with other columns</div>
+                <div class="tip-item">DISTINCT removes duplicates from your results</div>
+                <div class="tip-item">WHERE filters rows before grouping, HAVING filters after</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const queries = [
+            {
+                num: 1,
+                italian: "Calcola la media di tutti i voti",
+                english: "Calculate the average of all votes",
+                sql: "SELECT AVG(voto) FROM Voti;",
+                explanation: "This is the simplest aggregate query. It calculates the overall average of all grades in the database.",
+                breakdown: [
+                    "SELECT AVG(voto) - Returns the average of the 'voto' column",
+                    "FROM Voti - From the Voti (votes/grades) table",
+                    "No WHERE clause - Includes all rows"
+                ],
+                concept: "Basic aggregate function",
+                example: "If votes are: 7, 8, 6, 9 → Average = 7.5"
+            },
+            {
+                num: 2,
+                italian: "Trova il voto massimo e il voto minimo",
+                english: "Find the maximum and minimum vote",
+                sql: "SELECT MAX(voto), MIN(voto) FROM Voti;",
+                explanation: "Returns two values: the highest grade and the lowest grade in the entire database.",
+                breakdown: [
+                    "SELECT MAX(voto), MIN(voto) - Two aggregate functions in one query",
+                    "FROM Voti - From the grades table",
+                    "Returns a single row with two columns"
+                ],
+                concept: "Multiple aggregates in one query",
+                example: "Votes: 4, 7, 9, 5 → MAX = 9, MIN = 4"
+            },
+            {
+                num: 3,
+                italian: "Conta quanti voti sono stati inseriti",
+                english: "Count how many votes were entered",
+                sql: "SELECT COUNT(*) FROM Voti;",
+                explanation: "Counts the total number of grade records in the database.",
+                breakdown: [
+                    "SELECT COUNT(*) - Counts all rows",
+                    "FROM Voti - In the Voti table",
+                    "COUNT(*) includes all rows, even with NULL values"
+                ],
+                concept: "COUNT function",
+                example: "If there are 150 grade records → Returns: 150"
+            },
+            {
+                num: 4,
+                italian: "Calcola la media dei voti per ogni materia",
+                english: "Calculate average votes per subject",
+                sql: "SELECT id_materia, AVG(voto) FROM Voti GROUP BY id_materia;",
+                explanation: "Groups all grades by subject and calculates the average for each subject separately.",
+                breakdown: [
+                    "SELECT id_materia, AVG(voto) - Subject ID and its average",
+                    "FROM Voti - From grades table",
+                    "GROUP BY id_materia - Creates separate groups for each subject"
+                ],
+                concept: "GROUP BY with aggregate",
+                example: "Math: (7+8+9)/3 = 8.0, Science: (6+7)/2 = 6.5"
+            },
+            {
+                num: 5,
+                italian: "Calcola la media dei voti per ogni studente",
+                english: "Calculate average votes per student",
+                sql: "SELECT id_studente, AVG(voto) FROM Voti GROUP BY id_studente;",
+                explanation: "Groups all grades by student and calculates each student's personal average.",
+                breakdown: [
+                    "SELECT id_studente, AVG(voto) - Student ID and their average",
+                    "FROM Voti - From grades table",
+                    "GROUP BY id_studente - One group per student"
+                ],
+                concept: "GROUP BY with different column",
+                example: "Student 1: (7+8+6)/3 = 7.0, Student 2: (9+8)/2 = 8.5"
+            },
+            {
+                num: 6,
+                italian: "Conta quanti studenti ci sono in ogni classe",
+                english: "Count students per class",
+                sql: "SELECT classe, COUNT(*) FROM Studenti GROUP BY classe;",
+                explanation: "Groups students by class and counts how many students are in each class.",
+                breakdown: [
+                    "SELECT classe, COUNT(*) - Class name and count",
+                    "FROM Studenti - From students table (not Voti!)",
+                    "GROUP BY classe - One group per class"
+                ],
+                concept: "COUNT with GROUP BY on different table",
+                example: "3A: 25 students, 3B: 23 students, 3C: 27 students"
+            },
+            {
+                num: 7,
+                italian: "Trova quante verifiche sono state fatte per ogni materia",
+                english: "Find how many tests were done per subject",
+                sql: "SELECT id_materia, COUNT(*) FROM Voti GROUP BY id_materia;",
+                explanation: "Counts how many grade records exist for each subject (how many tests/assessments were given).",
+                breakdown: [
+                    "SELECT id_materia, COUNT(*) - Subject and count of records",
+                    "FROM Voti - From grades table",
+                    "GROUP BY id_materia - Separate count for each subject"
+                ],
+                concept: "COUNT with GROUP BY for frequency",
+                example: "Math: 45 tests, Science: 38 tests, History: 42 tests"
+            },
+            {
+                num: 8,
+                italian: "Mostra per ogni studente il numero totale di voti ricevuti",
+                english: "Show total number of votes received per student",
+                sql: "SELECT id_studente, COUNT(*) FROM Voti GROUP BY id_studente;",
+                explanation: "Counts how many grades each student has received (total assessments taken).",
+                breakdown: [
+                    "SELECT id_studente, COUNT(*) - Student and their grade count",
+                    "FROM Voti - From grades table",
+                    "GROUP BY id_studente - Count per student"
+                ],
+                concept: "COUNT grouped by student",
+                example: "Student 1: 12 grades, Student 2: 11 grades, Student 3: 13 grades"
+            },
+            {
+                num: 9,
+                italian: "Calcola per ogni classe la media generale dei voti",
+                english: "Calculate general average per class",
+                sql: "SELECT s.classe, AVG(v.voto) FROM Studenti s JOIN Voti v ON s.id=v.id_studente GROUP BY s.classe;",
+                explanation: "Joins students with their grades, then groups by class to get the class average. This requires linking two tables.",
+                breakdown: [
+                    "SELECT s.classe, AVG(v.voto) - Class and average grade",
+                    "FROM Studenti s JOIN Voti v - Combine both tables",
+                    "ON s.id=v.id_studente - Link students to their grades",
+                    "GROUP BY s.classe - Calculate average per class"
+                ],
+                concept: "JOIN with GROUP BY",
+                example: "Class 3A: 7.2 average, Class 3B: 7.8 average"
+            },
+            {
+                num: 10,
+                italian: "Trova per ogni materia il voto più alto assegnato",
+                english: "Find the highest vote per subject",
+                sql: "SELECT id_materia, MAX(voto) FROM Voti GROUP BY id_materia;",
+                explanation: "For each subject, finds the highest grade that was given.",
+                breakdown: [
+                    "SELECT id_materia, MAX(voto) - Subject and maximum grade",
+                    "FROM Voti - From grades table",
+                    "GROUP BY id_materia - Find max within each subject group"
+                ],
+                concept: "MAX with GROUP BY",
+                example: "Math: max 10, Science: max 9, History: max 10"
+            },
+            {
+                num: 11,
+                italian: "Elenca nome, cognome e tutti i voti degli studenti",
+                english: "List name, surname and all votes of students",
+                sql: "SELECT s.nome, s.cognome, v.voto FROM Studenti s JOIN Voti v ON s.id=v.id_studente;",
+                explanation: "Combines student information with their grades. Shows each student's name next to each of their individual grades.",
+                breakdown: [
+                    "SELECT s.nome, s.cognome, v.voto - Student names and grade",
+                    "FROM Studenti s JOIN Voti v - Link tables with alias",
+                    "ON s.id=v.id_studente - Match student ID to grade's student ID",
+                    "No GROUP BY - Shows all individual records"
+                ],
+                concept: "Simple JOIN without grouping",
+                example: "Mario Rossi 8, Mario Rossi 7, Anna Verdi 9, Anna Verdi 6..."
+            },
+            {
+                num: 12,
+                italian: "Mostra nome studente, materia e voto",
+                english: "Show student name, subject and vote",
+                sql: "SELECT s.nome, s.cognome, m.nome, v.voto FROM Voti v JOIN Studenti s ON v.id_studente=s.id JOIN Materie m ON v.id_materia=m.id;",
+                explanation: "Combines three tables to show complete information: who got what grade in which subject.",
+                breakdown: [
+                    "SELECT s.nome, s.cognome, m.nome, v.voto - All info needed",
+                    "FROM Voti v - Start with grades (has both foreign keys)",
+                    "JOIN Studenti s ON v.id_studente=s.id - Add student info",
+                    "JOIN Materie m ON v.id_materia=m.id - Add subject info"
+                ],
+                concept: "Multiple JOINs (3 tables)",
+                example: "Mario Rossi, Math, 8 | Anna Verdi, Science, 9 | ..."
+            },
+            {
+                num: 13,
+                italian: "Calcola la media voti di ogni studente mostrando nome e cognome",
+                english: "Calculate average votes per student showing name and surname",
+                sql: "SELECT s.nome, s.cognome, AVG(v.voto) FROM Studenti s JOIN Voti v ON s.id=v.id_studente GROUP BY s.id;",
+                explanation: "Like query 5, but includes student names instead of just IDs. Requires JOIN + GROUP BY.",
+                breakdown: [
+                    "SELECT s.nome, s.cognome, AVG(v.voto) - Names and average",
+                    "FROM Studenti s JOIN Voti v - Link tables",
+                    "ON s.id=v.id_studente - Match students to grades",
+                    "GROUP BY s.id - Calculate average per student"
+                ],
+                concept: "JOIN + GROUP BY + Aggregate",
+                example: "Mario Rossi 7.5, Anna Verdi 8.2, Luca Bianchi 6.8"
+            },
+            {
+                num: 14,
+                italian: "Calcola la media voti per ogni materia mostrando il nome",
+                english: "Calculate average votes per subject showing the name",
+                sql: "SELECT m.nome, AVG(v.voto) FROM Materie m JOIN Voti v ON m.id=v.id_materia GROUP BY m.id;",
+                explanation: "Like query 4, but shows subject names instead of IDs. Requires JOIN + GROUP BY.",
+                breakdown: [
+                    "SELECT m.nome, AVG(v.voto) - Subject name and average",
+                    "FROM Materie m JOIN Voti v - Link subjects to grades",
+                    "ON m.id=v.id_materia - Match by subject ID",
+                    "GROUP BY m.id - Average per subject"
+                ],
+                concept: "JOIN + GROUP BY on different table",
+                example: "Mathematics 7.8, Science 7.2, History 8.1"
+            },
+            {
+                num: 15,
+                italian: "Elenca gli studenti con la rispettiva classe",
+                english: "List students with their class",
+                sql: "SELECT nome, cognome, classe FROM Studenti;",
+                explanation: "Simple SELECT - no JOIN needed because all information is in one table.",
+                breakdown: [
+                    "SELECT nome, cognome, classe - Three columns",
+                    "FROM Studenti - All from students table",
+                    "No JOIN needed - classe is already in Studenti table"
+                ],
+                concept: "Simple SELECT (no JOIN)",
+                example: "Mario Rossi 3A, Anna Verdi 3B, Luca Bianchi 3A"
+            },
+            {
+                num: 16,
+                italian: "Mostra per ogni classe la media dei voti",
+                english: "Show average votes per class",
+                sql: "SELECT s.classe, AVG(v.voto) FROM Studenti s JOIN Voti v ON s.id=v.id_studente GROUP BY s.classe;",
+                explanation: "Same as query 9 - calculates class averages by joining students and grades.",
+                breakdown: [
+                    "SELECT s.classe, AVG(v.voto) - Class and average",
+                    "FROM Studenti s JOIN Voti v - Link students to grades",
+                    "ON s.id=v.id_studente - Match by student ID",
+                    "GROUP BY s.classe - Average per class"
+                ],
+                concept: "JOIN + GROUP BY (duplicate of query 9)",
+                example: "3A: 7.4, 3B: 7.9, 3C: 7.1"
+            },
+            {
+                num: 17,
+                italian: "Elenca gli studenti che hanno preso almeno un voto insufficiente",
+                english: "List students who got at least one insufficient vote",
+                sql: "SELECT DISTINCT s.nome, s.cognome FROM Studenti s JOIN Voti v ON s.id=v.id_studente WHERE v.voto<6;",
+                explanation: "Finds students with grades below 6 (insufficient). DISTINCT ensures each student appears only once even if they have multiple low grades.",
+                breakdown: [
+                    "SELECT DISTINCT s.nome, s.cognome - Unique student names",
+                    "FROM Studenti s JOIN Voti v - Link students to grades",
+                    "ON s.id=v.id_studente - Match by ID",
+                    "WHERE v.voto<6 - Filter for grades below 6 (failing)",
+                    "DISTINCT eliminates duplicate names"
+                ],
+                concept: "WHERE filter + DISTINCT",
+                example: "If Mario has grades 5, 4, 7 → appears once in result"
+            },
+            {
+                num: 18,
+                italian: "Mostra quante verifiche ha fatto ogni studente per ogni materia",
+                english: "Show how many tests each student did per subject",
+                sql: "SELECT s.nome, m.nome, COUNT(*) FROM Voti v JOIN Studenti s ON v.id_studente=s.id JOIN Materie m ON v.id_materia=m.id GROUP BY s.nome, m.nome;",
+                explanation: "Counts tests per student per subject. Requires grouping by BOTH student and subject to create separate counts for each combination.",
+                breakdown: [
+                    "SELECT s.nome, m.nome, COUNT(*) - Student, subject, count",
+                    "FROM Voti v - Start with grades",
+                    "JOIN Studenti s ... JOIN Materie m - Add both names",
+                    "GROUP BY s.nome, m.nome - Group by BOTH columns",
+                    "Creates count for each student-subject pair"
+                ],
+                concept: "Multiple GROUP BY columns",
+                example: "Mario, Math: 5 tests | Mario, Science: 4 tests | Anna, Math: 6 tests..."
+            },
+            {
+                num: 19,
+                italian: "Trova per ogni studente il suo voto massimo",
+                english: "Find each student's maximum vote",
+                sql: "SELECT s.nome, s.cognome, MAX(v.voto) FROM Studenti s JOIN Voti v ON s.id=v.id_studente GROUP BY s.id;",
+                explanation: "For each student, finds their highest grade. Uses MAX with GROUP BY to get one maximum per student.",
+                breakdown: [
+                    "SELECT s.nome, s.cognome, MAX(v.voto) - Names and max grade",
+                    "FROM Studenti s JOIN Voti v - Link students to grades",
+                    "ON s.id=v.id_studente - Match by ID",
+                    "GROUP BY s.id - Find max within each student's grades"
+                ],
+                concept: "MAX + GROUP BY + JOIN",
+                example: "Mario Rossi: 9, Anna Verdi: 10, Luca Bianchi: 8"
+            }
+        ];
+
+        const select = document.getElementById('querySelect');
+        const content = document.getElementById('content');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        let currentIndex = 0;
+
+        function renderQuery(index) {
+            const q = queries[index];
+            currentIndex = index;
+            
+            // Update progress
+            const progress = ((index + 1) / queries.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            progressText.textContent = `Query ${index + 1} of ${queries.length}`;
+            
+            // Update buttons
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === queries.length - 1;
+            
+            // Update select
+            select.value = index;
+            
+            // Render content with animation
+            content.style.opacity = '0';
+            setTimeout(() => {
+                content.innerHTML = `
+                    <div class="content-card">
+                        <div class="query-header">
+                            <div class="query-number">${q.num}</div>
+                            <div class="concept-badge">${q.concept}</div>
+                            <div class="query-title">${q.english}</div>
+                            <div class="query-subtitle">${q.italian}</div>
+                        </div>
+                        
+                        <div class="content-body">
+                            <div class="sql-block">${escapeHtml(q.sql)}</div>
+                            
+                            <div class="section">
+                                <div class="section-title">What it does</div>
+                                <div class="section-content">${q.explanation}</div>
+                            </div>
+                            
+                            <div class="section">
+                                <div class="section-title">Step by step breakdown</div>
+                                <div class="steps-list">
+                                    ${q.breakdown.map((step, i) => `
+                                        <div class="step-item">
+                                            <div class="step-bullet">${i + 1}</div>
+                                            <div class="step-text">${step}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="section">
+                                <div class="example-block">
+                                    <div class="example-label">Example Result</div>
+                                    <div class="example-content">${q.example}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                content.style.opacity = '1';
+                
+                // Scroll to top on mobile
+                if (window.innerWidth < 768) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, 150);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Event listeners
+        select.addEventListener('change', (e) => {
+            renderQuery(parseInt(e.target.value));
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                renderQuery(currentIndex - 1);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < queries.length - 1) {
+                renderQuery(currentIndex + 1);
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                renderQuery(currentIndex - 1);
+            } else if (e.key === 'ArrowRight' && currentIndex < queries.length - 1) {
+                renderQuery(currentIndex + 1);
+            }
+        });
+
+        // Initial render
+        renderQuery(0);
+    </script>
+</body>
+</html>
